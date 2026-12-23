@@ -1,0 +1,26 @@
+# Rewind
+
+How the ewolution apps looked on their way to today: real old versions, rebuilt from each app's Git history
+and photographed, on a ruler of real dates. Drag the ruler or the picture; stop between two versions to
+compare them.
+
+## How it works
+
+- `shared/apps.mjs`: the apps, their milestones and the texts in English and German.
+- `tools/capture/`: `npm run capture` rebuilds what has no picture yet and photographs it at 1440×900 and
+  390×844 into `src/pictures/`; the dates go to `shared/pictures.json`. It needs the apps' repos beside this
+  one. `recipes.mjs` has the commit and the build of each version.
+- `src/lib/time.ts`: the ruler's arithmetic. `src/components/Ruler.svelte` and `View.svelte` draw it.
+- `server/server.mjs`: the built page on Folio's shared server (`vendor/ewo/server`).
+- An address names a version: `/clinch/2`.
+
+To add a version: its texts in `shared/apps.mjs`, its commit in `recipes.mjs`, then `npm run capture`.
+
+## Run it
+
+```bash
+npm install
+npm run dev         # http://localhost:8320
+npm run check && npm test
+npm run build && npm run test:e2e   # Chromium and WebKit, desktop and phone
+```

@@ -1,0 +1,75 @@
+{
+  "planum/1": {
+    "date": "2026-05-18",
+    "commit": "ffe8c14"
+  },
+  "planum/2": {
+    "date": "2026-06-05",
+    "commit": "5de3db2"
+  },
+  "planum/3": {
+    "date": "2026-07-18",
+    "commit": "dcb348c"
+  },
+  "planum/4": {
+    "date": "2026-08-26",
+    "commit": "9208f05"
+  },
+  "planum/5": {
+    "date": "2026-10-04",
+    "commit": "94d1108"
+  },
+  "planum/now": {
+    "date": "2026-12-23"
+  },
+  "landing/1": {
+    "date": "2026-08-05",
+    "commit": "14fa408"
+  },
+  "landing/2": {
+    "date": "2026-08-05",
+    "commit": "9c5ca81"
+  },
+  "landing/3": {
+    "date": "2026-09-29",
+    "commit": "7b60ec4"
+  },
+  "landing/4": {
+    "date": "2026-10-21",
+    "commit": "7c0be0f"
+  },
+  "landing/now": {
+    "date": "2026-12-23"
+  },
+  "clinch/1": {
+    "date": "2026-09-13",
+    "commit": "2dc1cba"
+  },
+  "clinch/2": {
+    "date": "2026-09-17",
+    "commit": "37535b8"
+  },
+  "clinch/now": {
+    "date": "2026-12-23"
+  },
+  "axioma/1": {
+    "date": "2026-06-16",
+    "commit": "c92d799"
+  },
+  "axioma/2": {
+    "date": "2026-07-02",
+    "commit": "a60c32f"
+  },
+  "axioma/3": {
+    "date": "2026-07-10",
+    "commit": "41505bc"
+  },
+  "axioma/4": {
+    "date": "2026-09-03",
+    "commit": "d2d1be6"
+  },
+  "axioma/now": {
+    "date": "2026-12-23",
+    "commit": "7ae253f"
+  }
+}
