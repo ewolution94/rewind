@@ -14,7 +14,7 @@ const en = {
   'settings.about': 'About',
   'settings.aboutText': 'These are the real old versions, rebuilt from each app’s Git history and photographed. Drag the ruler or the picture; stop between two versions to compare them.',
   'settings.privacy': 'Privacy',
-  'settings.privacyText': 'No cookies and no account. Your language and theme are kept on this device.',
+  'settings.privacyText': 'No cookies and no account. Your language and theme are kept on this device. Visits are counted without cookies.',
 };
 export type Key = keyof typeof en;
 const de: Record<Key, string> = {
@@ -30,7 +30,7 @@ const de: Record<Key, string> = {
   'settings.about': 'Über Rewind',
   'settings.aboutText': 'Das sind die echten alten Versionen, aus der Git-Geschichte jeder App neu gebaut und fotografiert. Zieh am Lineal oder am Bild; zwischen zwei Versionen kannst du anhalten und sie vergleichen.',
   'settings.privacy': 'Datenschutz',
-  'settings.privacyText': 'Keine Cookies, kein Konto. Sprache und Farbschema bleiben auf diesem Gerät.',
+  'settings.privacyText': 'Keine Cookies, kein Konto. Sprache und Farbschema bleiben auf diesem Gerät. Besuche werden ohne Cookies gezählt.',
 };
 export const strings = { en, de };
 

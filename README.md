@@ -24,3 +24,16 @@ npm run dev         # http://localhost:8320
 npm run check && npm test
 npm run build && npm run test:e2e   # Chromium and WebKit, desktop and phone
 ```
+
+## Deploy (NAS)
+
+A push to `release` builds `ghcr.io/ewolution94/rewind:latest` (CI first), and Watchtower pulls it into the
+stack from `deploy/portainer-stack.yml`. The capture tool needs the apps' repos, so new pictures are taken on
+the Mac and committed.
+
+| Variable | Default | |
+|---|---|---|
+| `PORT` | `8080` | The NAS stack sets its own from the port registry |
+| `HOST` | `0.0.0.0` | |
+| `REWIND_CENSUS` | – | Census's ingest address; without it nothing is counted |
+| `DASHBOARD_URL` | – | Dashboard's port for the apps: the family's defaults and the feedback button |

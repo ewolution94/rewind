@@ -129,10 +129,10 @@
   /* Mememaker: the orange its deck opens on, with the cat's yellow beside it */
   --ewo-project-mememaker:   light-dark(#b93c0f, #ff8a5f);
   --ewo-project-mememaker-2: light-dark(#8a6200, #ffc83d);
-  /* Rewind: monochrome itself (each app's own colour marks its place on the ruler); a drafting pen's
-     blue-green for its tile, with the ink beside it */
-  --ewo-project-rewind:   light-dark(#0b6477, #5cc4da);
-  --ewo-project-rewind-2: light-dark(#3f3f46, #d4d4d8);
+  /* Rewind: monochrome itself (each app's own colour marks its place on the ruler); the ice blue of its
+     icon, deeper on light, with the icon's orange edge beside it */
+  --ewo-project-rewind:   light-dark(#1f6a8c, #a4c8df);
+  --ewo-project-rewind-2: light-dark(#c8401f, #ff7d60);
 }
 
 [data-ewo-project='clinch']  { --ewo-accent: var(--ewo-project-clinch);  --ewo-accent-2: var(--ewo-project-clinch-2); }
