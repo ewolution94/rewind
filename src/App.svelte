@@ -26,6 +26,8 @@
   let at = $state(start.at);
   let screen = $state<Screen>(innerWidth < 700 ? 'p' : 'd');
   let settings = $state(false);
+  let row = $state<HTMLElement>();
+  let hidden = $state({ before: false, after: false });
 
   const app = $derived(apps[id]);
   const last = $derived(app.versions.length - 1);
@@ -45,6 +47,30 @@
 
   $effect(() => {
     document.title = `${app.name} · Rewind`;
+  });
+
+  function measure() {
+    if (!row) return;
+    const rest = row.scrollWidth - row.clientWidth;
+    hidden = { before: row.scrollLeft > 2, after: row.scrollLeft < rest - 2 };
+  }
+  $effect(() => {
+    if (!row) return;
+    const size = new ResizeObserver(measure);
+    size.observe(row);
+    size.observe(row.firstElementChild!);
+    return () => size.disconnect();
+  });
+  // The segments are Folio's, equally wide or not: the chosen one says itself where it is.
+  $effect(() => {
+    const i = ids.indexOf(id), el = row;
+    if (!el) return;
+    requestAnimationFrame(() => {
+      const chip = el.firstElementChild?.shadowRoot?.querySelectorAll<HTMLElement>('[role=radio]')[i]?.getBoundingClientRect();
+      if (!chip) return;
+      const box = el.getBoundingClientRect();
+      el.scrollTo({ left: el.scrollLeft + chip.left + chip.width / 2 - box.left - box.width / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+    });
   });
 
   let frame = 0;
@@ -101,9 +127,12 @@
 <div class="page" style:--t={app.tint}>
   <header>
     <b>Rewind</b>
-    <ewo-segmented class="apps" label={t('nav.app')} value={id} onchange={(e: Event) => show((e.currentTarget as HTMLElement & { value: string }).value)}>
-      {#each ids as key (key)}<option value={key}>{apps[key].name}</option>{/each}
-    </ewo-segmented>
+    <!-- More apps than fit: the row scrolls sideways, and the one in view stays in sight. -->
+    <div class={['apps', hidden]} bind:this={row} onscroll={measure}>
+      <ewo-segmented label={t('nav.app')} value={id} onchange={(e: Event) => show((e.currentTarget as HTMLElement & { value: string }).value)}>
+        {#each ids as key (key)}<option value={key}>{apps[key].name}</option>{/each}
+      </ewo-segmented>
+    </div>
     {#key locale()}
       <ewo-segmented label={t('nav.screen')} value={screen} onchange={(e: Event) => (screen = (e.currentTarget as HTMLElement & { value: Screen }).value)}>
         <option value="d">{t('nav.desktop')}</option><option value="p">{t('nav.phone')}</option>
@@ -136,12 +165,17 @@
 <Settings bind:open={settings} />
 
 <style>
-  .page { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; min-height: 560px; }
+  .page { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; min-height: 560px; }
   header, main, footer { padding-inline: max(var(--gutter), (100% - var(--page-w)) / 2); }
   header { display: flex; align-items: center; gap: 1rem; padding-block: calc(1rem + env(safe-area-inset-top)) 1rem; }
   header b { margin-right: auto; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; }
   /* Its own padding would push the icon off the column's edge. */
   ewo-settings-button { margin-right: -10px; }
+  .apps { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; --l: 0px; --r: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
+  .apps::-webkit-scrollbar { display: none; }
+  .apps.before { --l: 28px; }
+  .apps.after { --r: 28px; }
+  .apps ewo-segmented { width: max-content; min-width: 100%; }
   main { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: center; }
   .when { font-variant-numeric: tabular-nums; }
   .when span { display: block; }

@@ -4,6 +4,8 @@
 
 const demo = { en: 'Shown with demo data: the prices are made up.', de: 'Gezeigt mit Demodaten: Die Preise sind erfunden.' };
 const live = { en: 'The old version with standings from December 2026: it loads them live.', de: 'Die alte Version mit Tabellen vom Dezember 2026: Sie lädt sie live.' };
+const tiles = { en: 'The old wall with data from December 2026: its tiles load it live.', de: 'Die alte Wand mit Daten vom Dezember 2026: Ihre Kacheln laden sie live.' };
+const beat = { en: 'Shown with a made-up beat.', de: 'Gezeigt mit einem erfundenen Beat.' };
 const now = { id: 'now', title: { en: 'Today', de: 'Heute' } };
 
 export const apps = {
@@ -45,7 +47,7 @@ export const apps = {
       { id: '4',
         title: { en: 'A face in dots', de: 'Ein Gesicht aus Punkten' },
         caption: { en: 'The halftone portrait, the status line, English and German.', de: 'Das Rasterporträt, die Statuszeile, Englisch und Deutsch.' } },
-      { ...now, caption: { en: '31 projects, and a What’s new page fed by the release notes.', de: '31 Projekte und eine Seite mit Neuigkeiten aus den Release Notes.' } },
+      { ...now, caption: { en: '32 projects, and a What’s new page fed by the release notes.', de: '32 Projekte und eine Seite mit Neuigkeiten aus den Release Notes.' } },
     ],
   },
   clinch: {
@@ -78,6 +80,83 @@ export const apps = {
         title: { en: 'It fits on a phone', de: 'Es passt aufs Handy' },
         caption: { en: 'A layout for the phone, binders, lists of wanted cards, and prices you can see without scrolling.', de: 'Ein Layout fürs Handy, Binder, Listen gesuchter Karten und Preise, die man ohne Scrollen sieht.' } },
       { ...now, caption: { en: 'A new icon, views for selling cards, and photos for a sales post.', de: 'Ein neues Icon, Ansichten für den Verkauf und Fotos für eine Verkaufsanzeige.' } },
+    ],
+  },
+  atrium: {
+    name: 'Atrium', about: { en: 'The wall of apps', de: 'Die Wand der Apps' }, tint: 'light-dark(#3d4a5c, #b9c6d8)',
+    live: 'https://apps.ewolution.cloud',
+    versions: [
+      { id: '1', note: tiles,
+        title: { en: 'Six apps', de: 'Sechs Apps' },
+        caption: { en: 'A wall with a live tile for every app, on its first day.', de: 'Eine Wand mit einer lebendigen Kachel für jede App, am ersten Tag.' } },
+      { id: '2', note: tiles,
+        title: { en: 'Fifteen, eleven days later', de: 'Fünfzehn, elf Tage später' },
+        caption: { en: 'The games for the afternoon meeting move in, and Planum makes room.', de: 'Die Spiele für die Nachmittagsrunde ziehen ein, und Planum rückt zusammen.' } },
+      { id: '3', note: tiles,
+        title: { en: 'Twenty-five', de: 'Fünfundzwanzig' },
+        caption: { en: 'A month old, and Linea is the newest tile.', de: 'Einen Monat alt, und Linea ist die neueste Kachel.' } },
+      { ...now, caption: { en: '32 apps, and a wall that can be rearranged without a new version.', de: '32 Apps und eine Wand, die sich ohne neue Version umräumen lässt.' } },
+    ],
+  },
+  stichle: {
+    name: 'Stichle', about: { en: 'A trick-taking card game', de: 'Ein Stichspiel' }, tint: 'var(--ewo-project-stichle)',
+    live: 'https://stichle.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Blue, with plain numbers', de: 'Blau, mit schlichten Zahlen' },
+        caption: { en: 'The first evening: the rules, the bots and a table that works.', de: 'Der erste Abend: die Regeln, die Bots und ein Tisch, an dem man spielen kann.' } },
+      { id: '2',
+        title: { en: 'A table with cloth and people', de: 'Ein Tisch mit Tuch und Leuten' },
+        caption: { en: 'One day later: dark wood, green cloth, a figure on every number card, and its own typeface.', de: 'Einen Tag später: dunkles Holz, grünes Tuch, eine Figur auf jeder Zahlenkarte und eine eigene Schrift.' } },
+      { id: '3',
+        title: { en: 'The table fills the screen', de: 'Der Tisch füllt den Bildschirm' },
+        caption: { en: 'A layout of its own for the desktop, and bots in three ranks.', de: 'Ein eigenes Layout für den Desktop und Bots in drei Rängen.' } },
+      { ...now, caption: { en: 'Seats round the table, a look back at every trick, and house rules.', de: 'Plätze rund um den Tisch, ein Blick zurück auf jeden Stich und Hausregeln.' } },
+    ],
+  },
+  pitcher: {
+    name: 'Pitcher', about: { en: 'Any track at a new tempo', de: 'Jeder Track in neuem Tempo' }, tint: 'var(--ewo-project-pitcher)',
+    live: 'https://pitcher.ewolution.cloud', note: beat,
+    versions: [
+      { id: '1',
+        title: { en: 'A deck with a key wheel', de: 'Ein Deck mit Tonartrad' },
+        caption: { en: 'The waveform on top, the tempo and the wheel of keys below.', de: 'Oben die Wellenform, darunter das Tempo und das Rad der Tonarten.' } },
+      { id: '2',
+        title: { en: 'The deck becomes a stage', de: 'Das Deck wird zur Bühne' },
+        caption: { en: 'Three days later the waveform fills the page, and the numbers stand on it.', de: 'Drei Tage später füllt die Wellenform die Seite, und die Zahlen stehen darauf.' } },
+      { ...now, caption: { en: 'A big title, the whole track on top, and a ruler with room for a finger.', de: 'Ein großer Titel, oben der ganze Track und ein Lineal mit Platz für den Finger.' } },
+    ],
+  },
+  fundus: {
+    name: 'Fundus', about: { en: 'Everyday tools', de: 'Werkzeuge für den Alltag' }, tint: 'var(--ewo-project-fundus)',
+    live: 'https://fundus.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'A list with article numbers', de: 'Eine Liste mit Artikelnummern' },
+        caption: { en: 'Twenty tools on six shelves, laid out like a parts catalogue.', de: 'Zwanzig Werkzeuge in sechs Regalen, aufgebaut wie ein Teilekatalog.' } },
+      { id: '2',
+        title: { en: 'A wall of drawers', de: 'Eine Wand voller Schubladen' },
+        caption: { en: 'Three days later there are 36 tools, and a second way to look at them.', de: 'Drei Tage später sind es 36 Werkzeuge und eine zweite Art, sie anzusehen.' } },
+      { id: '3',
+        title: { en: 'Sixty-one tools', de: 'Einundsechzig Werkzeuge' },
+        caption: { en: 'New shelves for video and for the device itself: 28 tools came in one go.', de: 'Neue Regale für Video und für das Gerät selbst: 28 Werkzeuge kamen auf einmal.' } },
+      { ...now, caption: { en: 'Every shelf has its colour, and the numbers follow a new order.', de: 'Jedes Regal hat seine Farbe, und die Nummern folgen einer neuen Ordnung.' } },
+    ],
+  },
+  taeterle: {
+    name: 'Täterle', about: { en: 'Murder-mystery sudoku', de: 'Ein Krimi-Sudoku' }, tint: 'var(--ewo-project-taeterle)',
+    live: 'https://taeterle.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'A plan in thin lines', de: 'Ein Plan in dünnen Linien' },
+        caption: { en: 'The first evening: a grid, initials for people, statements as a list.', de: 'Der erste Abend: ein Raster, Initialen als Personen, Aussagen als Liste.' } },
+      { id: '2',
+        title: { en: 'Everybody gets a face', de: 'Alle bekommen ein Gesicht' },
+        caption: { en: 'One card for each person, with what they say.', de: 'Eine Karte für jede Person, mit dem, was sie sagt.' } },
+      { id: '3',
+        title: { en: 'The rooms get furniture', de: 'Die Räume bekommen Möbel' },
+        caption: { en: 'Later the same day: floors, walls and windows, and the plan fills the screen.', de: 'Später am selben Tag: Böden, Wände und Fenster, und der Plan füllt den Bildschirm.' } },
+      { ...now, caption: { en: 'Names on the squares, three levels of help, and two larger buildings.', de: 'Namen auf den Feldern, drei Stufen Hilfe und zwei größere Gebäude.' } },
     ],
   },
 };

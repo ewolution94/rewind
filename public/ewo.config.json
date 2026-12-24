@@ -5,5 +5,12 @@
     "lang": { "family": true },
     "theme": { "family": true }
   },
-  "notices": []
+  "notices": [
+    {
+      "note": "Five more apps go back in time: Atrium, Stichle, Pitcher, Fundus and Täterle.",
+      "title": { "en": "Five more apps", "de": "Fünf weitere Apps" },
+      "body": { "de": "Fünf weitere Apps gehen zurück in der Zeit: Atrium, Stichle, Pitcher, Fundus und Täterle." },
+      "href": "/stichle"
+    }
+  ]
 }

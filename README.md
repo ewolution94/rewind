@@ -9,7 +9,9 @@ compare them.
 - `shared/apps.mjs`: the apps, their milestones and the texts in English and German.
 - `tools/capture/`: `npm run capture` rebuilds what has no picture yet and photographs it at 1440×900 and
   390×844 into `src/pictures/`; the dates go to `shared/pictures.json`. It needs the apps' repos beside this
-  one. `recipes.mjs` has the commit and the build of each version.
+  one. `recipes.mjs` has the commit and the build of each version, and the steps to the screen worth showing
+  (`steps`: a table with bots, a loaded track, an open case). `posts` lets a game rebuilt here open a table on
+  its own server; the live sites only ever get GETs.
 - `src/lib/time.ts`: the ruler's arithmetic. `src/components/Ruler.svelte` and `View.svelte` draw it.
 - `server/server.mjs`: the built page on Folio's shared server (`vendor/ewo/server`).
 - An address names a version: `/clinch/2`.

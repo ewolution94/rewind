@@ -8,6 +8,40 @@ const demoData = {
   seed: { ref: 'origin/main', from: 'webapp/mock_seed', to: 'data' },
 };
 
+import { beat } from './beat.mjs';
+
+const node = { serve: 'node', args: ['server/server.mjs'], build: ['.'] };
+// The first visit's guide, when a version has one.
+async function skip(page) {
+  for (const name of ['Skip', 'Close']) {
+    const at = page.getByText(name, { exact: true }).first();
+    if (await at.isVisible()) { await at.click(); await page.waitForTimeout(800); }
+  }
+}
+/** Four at a table, three of them bots, and the first hand dealt. */
+async function deal(page) {
+  await skip(page);
+  await page.getByRole('textbox').first().fill('Eva');
+  await page.getByText(/new table/i).first().click();
+  for (let i = 0; i < 3; i++) { await page.getByText('Add a bot').first().click(); await page.waitForTimeout(700); }
+  await page.getByRole('button', { name: 'Deal', exact: true }).click();
+  await page.waitForTimeout(7000);
+}
+async function track(page) {
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'Demo beat.wav', mimeType: 'audio/wav', buffer: beat() });
+  await page.waitForTimeout(7000);
+}
+/** The case the start screen offers first. */
+async function openCase(page) {
+  await skip(page);
+  // "Case of the day" was a heading before it became the button.
+  const link = page.getByText(/open the case/i).first();
+  await (await link.isVisible() ? link : page.getByText(/case of the day|first case/i).first()).click();
+  await page.waitForTimeout(1500);
+  await skip(page);
+}
+const wall = async (page) => { await page.getByText(/^\s*wall\s*$/i).first().click(); await page.waitForTimeout(800); };
+
 export const recipes = {
   planum: {
     repo: 'room-play-space', serve: 'worker', build: ['.'],
@@ -34,5 +68,25 @@ export const recipes = {
       1: { commit: 'c92d799', into: 'webapp', build: [] }, // the repo held only the web app then
       2: { commit: 'a60c32f' }, 3: { commit: '41505bc' }, 4: { commit: 'd2d1be6' }, now: { commit: 'origin/main' },
     },
+  },
+  atrium: {
+    repo: 'atrium', ...node, wait: 5000,
+    versions: { 1: { commit: '523ec4f' }, 2: { commit: '344c926' }, 3: { commit: '2d229b6' }, now: {} },
+  },
+  stichle: {
+    repo: 'stichle', ...node, posts: true, steps: deal,
+    versions: { 1: { commit: 'b36c6f2' }, 2: { commit: '24dfcb1' }, 3: { commit: '1129bed' }, now: { commit: 'origin/release' } },
+  },
+  pitcher: {
+    repo: 'pitcher', ...node, steps: track,
+    versions: { 1: { commit: 'd549210' }, 2: { commit: '60481d1' }, now: { commit: 'origin/release' } },
+  },
+  fundus: {
+    repo: 'fundus', ...node, steps: wall,
+    versions: { 1: { commit: '1e5013a', steps: undefined }, 2: { commit: '6663462' }, 3: { commit: 'c6d6e93' }, now: { commit: 'origin/release' } },
+  },
+  taeterle: {
+    repo: 'taeterle', ...node, steps: openCase,
+    versions: { 1: { commit: 'abc29b4' }, 2: { commit: 'a0265dc' }, 3: { commit: '0db68f9' }, now: { commit: 'origin/release' } },
   },
 };

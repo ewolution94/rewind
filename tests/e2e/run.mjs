@@ -1,5 +1,6 @@
 // The built page in two real browsers, desktop and phone: `npm run build && npm run test:e2e`. Local only.
 // SHOTS=<folder> keeps a picture of each state.
+import { apps } from '../../shared/apps.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -102,10 +103,13 @@ async function run(name, browser, size) {
     }
   });
   await step('the labels on the ruler keep apart and stay on the page', async () => {
-    for (const app of ['Planum', 'Landing', 'Clinch', 'Axioma']) {
+    for (const [key, { name: app }] of Object.entries(apps)) {
       await page.getByRole('radio', { name: app }).click();
-      await still(`/${app.toLowerCase()}`);
+      await still(`/${key}`);
       await loaded();
+      await page.waitForTimeout(500); // the row of apps scrolls to the chosen one
+      const chip = await page.getByRole('radio', { name: app }).boundingBox();
+      assert.ok(chip.x >= 0 && chip.x + chip.width <= SIZES[size].width, `${app} is out of sight in the row`);
       const boxes = await page.locator('.ruler span').evaluateAll((all) => all.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right]; }));
       boxes.forEach(([l, r], i) => assert.ok(l >= 0 && r <= SIZES[size].width && (!i || l >= boxes[i - 1][1] + 2), `${app}: ${JSON.stringify(boxes)}`));
       const top = [];
@@ -113,7 +117,7 @@ async function run(name, browser, size) {
       for (let i = 0; i < n; i++) { top.push(await page.locator('.view').evaluate((e) => Math.round(e.getBoundingClientRect().top))); if (i < n - 1) { await page.keyboard.press('Escape'); await slider.focus(); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(750); } }
       assert.equal(new Set(top).size, 1, `${app}: the picture moves with the text, ${top}`);
       await noOverflow();
-      await shot(app.toLowerCase());
+      await shot(key);
     }
   });
   await step('the other screen', async () => {

@@ -137,10 +137,13 @@ async function photograph(browser, app, v, url, size) {
   const context = await browser.newContext({ viewport: SIZES[size], deviceScaleFactor: 2, isMobile: size === 'p', hasTouch: size === 'p', serviceWorkers: 'block', locale: 'en-GB', timezoneId: 'Europe/Berlin' });
   try {
     await context.addInitScript(() => { try { localStorage.setItem('ewo:lang', 'en'); } catch {} });
-    // Look, don't touch: nothing but GET (Axioma's scrapers start on a POST), and no visit for Census.
+    // Look, don't touch: nothing but GET (Axioma's scrapers start on a POST), and no visit for Census. A game
+    // rebuilt here (`posts`) may open a table on its own server, never on the live site.
     await context.route('**/*', route => {
       const q = route.request();
-      return q.method() !== 'GET' || /\/_e(\.js)?$/.test(new URL(q.url()).pathname) ? route.abort() : route.continue();
+      const { origin, pathname } = new URL(q.url());
+      const own = v.posts && v.commit && origin === url;
+      return (q.method() !== 'GET' && !own) || /\/_[ef](\.js)?$/.test(pathname) ? route.abort() : route.continue();
     });
     const page = await context.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message.slice(0, 120)));
@@ -151,6 +154,7 @@ async function photograph(browser, app, v, url, size) {
       const at = page.getByText(text, { exact: true }).first();
       if (await at.isVisible()) { await at.click({ timeout: 3000 }); await page.waitForTimeout(1500); }
     }
+    if (v.steps) await v.steps(page);
     await page.waitForTimeout(1000);
     const broken = await page.evaluate(() => [...document.images].filter(i => i.complete && !i.naturalWidth && i.getBoundingClientRect().top < innerHeight && i.getBoundingClientRect().width).length);
     const png = await page.screenshot();
