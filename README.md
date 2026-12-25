@@ -7,6 +7,8 @@ compare them.
 ## How it works
 
 - `shared/apps.mjs`: the apps, their milestones and the texts in English and German.
+- `/apps` (`src/components/Apps.svelte`): all the apps on one ruler, the way to change the app. An app's icon is
+  `src/icons/<app>.svg`, copied from Atrium's `public/apps`.
 - `tools/capture/`: `npm run capture` rebuilds what has no picture yet and photographs it at 1440×900 and
   390×844 into `src/pictures/`; the dates go to `shared/pictures.json`. It needs the apps' repos beside this
   one. `recipes.mjs` has the commit and the build of each version, and the steps to the screen worth showing

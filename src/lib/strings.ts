@@ -2,7 +2,10 @@
 import type { Locale } from './defaults.ts';
 
 const en = {
-  'nav.app': 'App',
+  'nav.apps': '{app}: all apps',
+  'nav.back': 'Back to {app}',
+  'apps.title': '{n} apps on one ruler',
+  'apps.since': '{n} versions since {date}',
   'nav.screen': 'Screen',
   'nav.desktop': 'Desktop',
   'nav.phone': 'Phone',
@@ -18,7 +21,10 @@ const en = {
 };
 export type Key = keyof typeof en;
 const de: Record<Key, string> = {
-  'nav.app': 'App',
+  'nav.apps': '{app}: alle Apps',
+  'nav.back': 'Zurück zu {app}',
+  'apps.title': '{n} Apps auf einem Lineal',
+  'apps.since': '{n} Versionen seit dem {date}',
   'nav.screen': 'Bildschirm',
   'nav.desktop': 'Desktop',
   'nav.phone': 'Handy',

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dayAt, fromSpot, marks, rest, spots, toSpot } from '../src/lib/time.ts';
+import { apart, calendar, dayAt, fromSpot, marks, rest, spots, toSpot } from '../src/lib/time.ts';
 import { speedometer } from '../src/lib/drag.ts';
 
 const landing = ['2026-08-05', '2026-08-05', '2026-09-29', '2026-10-21', '2026-12-23'];
@@ -57,4 +57,20 @@ test('the speed is that of the last moment: a drag held still has none', () => {
   assert.ok(Math.abs(s.read() - 6.25) < 0.01);
   t += 300;
   assert.equal(s.read(), 0);
+});
+
+test('the ruler for all the apps keeps to the calendar', () => {
+  const { place, months } = calendar(['2026-10-06', '2026-08-05', '2026-12-25']);
+  assert.deepEqual(months.map((m) => m.date), ['2026-08-01', '2026-09-01', '2026-10-01', '2026-11-01', '2026-12-01']);
+  assert.equal(months[0].x, 0);
+  assert.equal(place('2026-12-25'), 1);
+  assert.equal(place('2026-10-13'), 73 / 146);
+  assert.deepEqual(calendar(['2026-12-20', '2027-01-03']).months.map((m) => m.date), ['2026-12-01', '2027-01-01']);
+});
+
+test('dots from the same days stand apart and stay on the ruler', () => {
+  const near = (a, b) => a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < 1e-9, `${a} is not ${b}`));
+  near(apart([0.1, 0.5, 1], 0.1), [0.1, 0.5, 1]);
+  near(apart([0.5, 0.5, 0.52, 1], 0.1), [0.5, 0.6, 0.7, 1]);
+  near(apart([0.97, 0.98, 0.98, 1], 0.05), [0.85, 0.9, 0.95, 1]);
 });

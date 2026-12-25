@@ -6,6 +6,10 @@ const demo = { en: 'Shown with demo data: the prices are made up.', de: 'Gezeigt
 const live = { en: 'The old version with standings from December 2026: it loads them live.', de: 'Die alte Version mit Tabellen vom Dezember 2026: Sie lädt sie live.' };
 const tiles = { en: 'The old wall with data from December 2026: its tiles load it live.', de: 'Die alte Wand mit Daten vom Dezember 2026: Ihre Kacheln laden sie live.' };
 const beat = { en: 'Shown with a made-up beat.', de: 'Gezeigt mit einem erfundenen Beat.' };
+const names = { en: 'A practice group: everybody in it is made up.', de: 'Eine Übungsgruppe: Alle darin sind erfunden.' };
+const services = { en: 'Shown with made-up services.', de: 'Gezeigt mit erfundenen Diensten.' };
+const cards = { en: 'Shown with made-up cards.', de: 'Gezeigt mit erfundenen Karten.' };
+const menu = { en: 'Every version shows the menu of 22 December 2026: it loads it live.', de: 'Jede Version zeigt den Speiseplan vom 22. Dezember 2026: Sie lädt ihn live.' };
 const now = { id: 'now', title: { en: 'Today', de: 'Heute' } };
 
 export const apps = {
@@ -157,6 +161,189 @@ export const apps = {
         title: { en: 'The rooms get furniture', de: 'Die Räume bekommen Möbel' },
         caption: { en: 'Later the same day: floors, walls and windows, and the plan fills the screen.', de: 'Später am selben Tag: Böden, Wände und Fenster, und der Plan füllt den Bildschirm.' } },
       { ...now, caption: { en: 'Names on the squares, three levels of help, and two larger buildings.', de: 'Namen auf den Feldern, drei Stufen Hilfe und zwei größere Gebäude.' } },
+    ],
+  },
+  wuerfle: {
+    name: 'Würfle', about: { en: 'A five-dice game', de: 'Ein Spiel mit fünf Würfeln' }, tint: 'var(--ewo-project-wuerfle)',
+    live: 'https://wuerfle.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Glass dice and narrow capitals', de: 'Glaswürfel und schmale Großbuchstaben' },
+        caption: { en: 'The first evening: five dice, a tray and the score block beside it.', de: 'Der erste Abend: fünf Würfel, ein Tisch und der Block daneben.' } },
+      { id: '2',
+        title: { en: 'A rounder typeface', de: 'Eine rundere Schrift' },
+        caption: { en: 'Later the same day: new letters, and on a phone a bigger table with a Write button.', de: 'Später am selben Tag: neue Buchstaben und auf dem Handy ein größerer Tisch mit einem Knopf zum Eintragen.' } },
+      { ...now, caption: { en: 'On a phone the dice get the whole screen; the block comes up when you write.', de: 'Auf dem Handy gehört den Würfeln der ganze Bildschirm; der Block kommt zum Eintragen.' } },
+    ],
+  },
+  curveextreme: {
+    name: 'CurveExtreme', about: { en: 'Steer a line, outlast everyone', de: 'Eine Linie lenken, länger durchhalten' }, tint: 'var(--ewo-project-curveextreme)',
+    live: 'https://curveextreme.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Yellow, in one column', de: 'Gelb, in einer Spalte' },
+        caption: { en: 'The first day: a name, a colour and a room.', de: 'Der erste Tag: ein Name, eine Farbe und ein Raum.' } },
+      { id: '2',
+        title: { en: 'A wide typeface and purple', de: 'Eine breite Schrift und Violett' },
+        caption: { en: 'One day later: a new logo and ten fresh colours for the curves.', de: 'Einen Tag später: ein neues Logo und zehn frische Farben für die Kurven.' } },
+      { id: '3',
+        title: { en: 'Who’s driving?', de: 'Wer fährt?' },
+        caption: { en: 'Four days on: a page in two columns, and a seal of your own to drive under.', de: 'Vier Tage weiter: eine Seite mit zwei Spalten und ein eigenes Siegel für jeden.' } },
+      { ...now, caption: { en: 'The start page has stayed; a bad connection can no longer end the game for everyone.', de: 'Die Startseite ist geblieben; eine schlechte Verbindung beendet das Spiel nicht mehr für alle.' } },
+    ],
+  },
+  wichtle: {
+    name: 'Wichtle', about: { en: 'Secret Santa from one link', de: 'Wichteln mit einem Link' }, tint: 'var(--ewo-project-wichtle)',
+    live: 'https://wichtle.ewolution.cloud', note: names,
+    versions: [
+      { id: '1',
+        title: { en: 'Everything on one page', de: 'Alles auf einer Seite' },
+        caption: { en: 'The village, the draw and the list of people, the evening before it went live.', de: 'Das Dorf, die Auslosung und die Liste der Leute, am Abend bevor es online ging.' } },
+      { id: '2',
+        title: { en: 'The next step first', de: 'Der nächste Schritt zuerst' },
+        caption: { en: 'Every page opens with where the group stands and the one thing to do now.', de: 'Jede Seite beginnt damit, wo die Gruppe steht und was jetzt zu tun ist.' } },
+      { ...now, caption: { en: 'A group can have a motto for the gifts, and givers stay secret or sign with their name.', de: 'Eine Gruppe kann ein Motto für die Geschenke haben, und wer schenkt, bleibt geheim oder nennt den Namen.' } },
+    ],
+  },
+  pulse: {
+    name: 'Pulse', about: { en: 'Is everything running?', de: 'Läuft alles?' }, tint: 'var(--ewo-project-pulse)',
+    live: 'https://pulse.ewolution.cloud', note: services,
+    versions: [
+      { id: '1',
+        title: { en: 'Green bars on black', de: 'Grüne Balken auf Schwarz' },
+        caption: { en: 'A row of ninety days for every service.', de: 'Eine Reihe von neunzig Tagen für jeden Dienst.' } },
+      { id: '2',
+        title: { en: 'A headline with a heartbeat', de: 'Eine Schlagzeile mit Herzschlag' },
+        caption: { en: 'The answer in large letters, a light theme and German.', de: 'Die Antwort in großen Buchstaben, ein helles Farbschema und Deutsch.' } },
+      { ...now, caption: { en: 'A new icon, and the settings behind one button.', de: 'Ein neues Icon, und die Einstellungen hinter einem Knopf.' } },
+    ],
+  },
+  'aale-spiele': {
+    name: 'Aale Spiele', about: { en: 'The games for the afternoon', de: 'Die Spiele für die Nachmittagsrunde' }, tint: 'var(--ewo-project-aale-spiele)',
+    live: 'https://aale-spiele.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Ten games and a button', de: 'Zehn Spiele und ein Knopf' },
+        caption: { en: 'A list of games on the web, and a machine that picks one.', de: 'Eine Liste mit Spielen aus dem Netz und ein Automat, der eins zieht.' } },
+      { ...now, caption: { en: 'Twice as many games: our own now stand beside the ones that inspired them.', de: 'Doppelt so viele Spiele: Unsere eigenen stehen jetzt neben ihren Vorbildern.' } },
+    ],
+  },
+  kritzle: {
+    name: 'Kritzle', about: { en: 'Draw a word, guess the others’', de: 'Ein Wort malen, die anderen raten' }, tint: 'var(--ewo-project-kritzle)',
+    live: 'https://kritzle.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Paper, tape and a marker', de: 'Papier, Klebeband und ein Stift' },
+        caption: { en: 'The first evening: a sheet, a palette, and the players down the side.', de: 'Der erste Abend: ein Blatt, eine Palette und die Mitspielenden am Rand.' } },
+      { id: '2',
+        title: { en: 'One table in the middle', de: 'Ein Tisch in der Mitte' },
+        caption: { en: 'One day later the players, the sheet and the chat stand together.', de: 'Einen Tag später stehen die Mitspielenden, das Blatt und der Chat beisammen.' } },
+      { ...now, caption: { en: 'The same sheet; your name comes along from the other games.', de: 'Dasselbe Blatt; dein Name kommt aus den anderen Spielen mit.' } },
+    ],
+  },
+  schaetzle: {
+    name: 'Schätzle', about: { en: 'Guess the price', de: 'Preise schätzen' }, tint: 'var(--ewo-project-schaetzle)',
+    live: 'https://schaetzle.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Rounds, time and prices', de: 'Runden, Zeit und Preise' },
+        caption: { en: 'The lobby on the first day, with a letter for a face.', de: 'Die Lobby am ersten Tag, mit einem Buchstaben als Gesicht.' } },
+      { id: '2',
+        title: { en: 'Four ways to play', de: 'Vier Arten zu spielen' },
+        caption: { en: 'Two days later: jokers, teams, a big screen, and price tags as avatars.', de: 'Zwei Tage später: Joker, Teams, ein großer Bildschirm und Preisschilder als Avatare.' } },
+      { ...now, caption: { en: 'The sample items are gone: the prices come from things that really sold.', de: 'Die Beispielartikel sind weg: Die Preise stammen von Dingen, die wirklich verkauft wurden.' } },
+    ],
+  },
+  randomiser: {
+    name: 'Randomiser', about: { en: 'Who hosts today?', de: 'Wer moderiert heute?' }, tint: 'var(--ewo-project-randomiser)',
+    live: 'https://randomiser.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Behind a striped curtain', de: 'Hinter einem gestreiften Vorhang' },
+        caption: { en: 'The wheel stops, and the winner’s name hangs on a sign.', de: 'Das Rad bleibt stehen, und der Name hängt auf einem Schild.' } },
+      { id: '2',
+        title: { en: 'A ticket in the spotlight', de: 'Ein Los im Scheinwerferlicht' },
+        caption: { en: 'Later the same day: the fair stays in view, and the winner gets a prize ticket.', de: 'Später am selben Tag: Der Jahrmarkt bleibt zu sehen, und wer gewinnt, bekommt ein Los.' } },
+      { ...now, caption: { en: 'The same ticket, and a list of the last twelve draws.', de: 'Dasselbe Los und eine Liste der letzten zwölf Ziehungen.' } },
+    ],
+  },
+  cdnms: {
+    name: 'CDNMS', about: { en: 'One word, a number, 25 cards', de: 'Ein Wort, eine Zahl, 25 Karten' }, tint: 'var(--ewo-project-cdnms)',
+    live: 'https://cdnms.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Stencilled capitals', de: 'Großbuchstaben wie aus der Schablone' },
+        caption: { en: 'The first version: a case file with words like stamps.', de: 'Die erste Version: eine Akte mit Wörtern wie Stempel.' } },
+      { id: '2',
+        title: { en: 'Words you can read at a glance', de: 'Wörter, die man sofort liest' },
+        caption: { en: 'Later the same day: plain letters, and agents instead of doodles for faces.', de: 'Später am selben Tag: schlichte Buchstaben und Agenten statt Kritzeleien als Gesichter.' } },
+      { ...now, caption: { en: 'Every word on a board is the same size, and women have joined the agents.', de: 'Alle Wörter auf einem Brett sind gleich groß, und unter den Agenten sind jetzt auch Frauen.' } },
+    ],
+  },
+  stammtisch: {
+    name: 'Stammtisch', about: { en: 'Four classic card games', de: 'Vier klassische Kartenspiele' }, tint: 'var(--ewo-project-stammtisch)',
+    live: 'https://stammtisch.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'A table as wide as a phone', de: 'Ein Tisch, so breit wie ein Handy' },
+        caption: { en: 'The first evening: Mau-Mau, Doppelkopf, Skat and Durak, with a German deck.', de: 'Der erste Abend: Mau-Mau, Doppelkopf, Skat und Durak, mit deutschem Blatt.' } },
+      { id: '2',
+        title: { en: 'The table fills the screen', de: 'Der Tisch füllt den Bildschirm' },
+        caption: { en: 'Two days later: a layout of its own for the desktop, and a sturdier typeface.', de: 'Zwei Tage später: ein eigenes Layout für den Desktop und eine kräftigere Schrift.' } },
+      { ...now, caption: { en: 'Each bot’s rank stands beside its name, and your avatar comes along from the other games.', de: 'Der Rang jedes Bots steht neben dem Namen, und dein Avatar kommt aus den anderen Spielen mit.' } },
+    ],
+  },
+  skibbo: {
+    name: 'Skibbo', about: { en: 'A stock-pile card game', de: 'Ein Spiel mit Kartenstapeln' }, tint: 'var(--ewo-project-skibbo)',
+    live: 'https://skibbo.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Cards like house numbers', de: 'Karten wie Hausnummern' },
+        caption: { en: 'Enamel plates in blue, green and fuchsia: this look was there from the first day.', de: 'Emailschilder in Blau, Grün und Fuchsia: Dieses Aussehen war vom ersten Tag an da.' } },
+      { ...now, caption: { en: 'The look has stayed. On a computer you can now drag a card onto a pile to end your turn.', de: 'Das Aussehen ist geblieben. Am Computer beendest du den Zug jetzt auch, indem du eine Karte auf einen Stapel ziehst.' } },
+    ],
+  },
+  yksi: {
+    name: 'Yksi', about: { en: 'Match the colour or the number', de: 'Farbe auf Farbe, Zahl auf Zahl' }, tint: 'var(--ewo-project-yksi)',
+    live: 'https://yksi.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'A Finnish screen print', de: 'Ein finnischer Siebdruck' },
+        caption: { en: 'Flat colours and simple shapes, there from the first day.', de: 'Flache Farben und einfache Formen, vom ersten Tag an.' } },
+      { ...now, caption: { en: 'The look has stayed; your avatar and name come along from the other games.', de: 'Das Aussehen ist geblieben; dein Avatar und dein Name kommen aus den anderen Spielen mit.' } },
+    ],
+  },
+  pokeproxy: {
+    name: 'PokeProxy', about: { en: 'Printable stand-in cards', de: 'Platzhalterkarten zum Drucken' }, tint: 'var(--ewo-project-pokeproxy)',
+    live: 'https://pokeproxy.ewolution.cloud', note: cards,
+    versions: [
+      { id: '1',
+        title: { en: 'Nine cards on a sheet', de: 'Neun Karten auf einem Bogen' },
+        caption: { en: 'The paper, the card size, cut marks, and a line to check the scale.', de: 'Das Papier, die Kartengröße, Schnittmarken und eine Linie, um den Maßstab zu prüfen.' } },
+      { ...now, caption: { en: 'Labels for the cards, and a Share button that puts the sheet into a link or a file.', de: 'Beschriftungen für die Karten und ein Teilen-Knopf, der den Bogen in einen Link oder eine Datei packt.' } },
+    ],
+  },
+  cantina: {
+    name: 'Cantina', about: { en: 'What’s for lunch?', de: 'Was gibt’s zu Mittag?' }, tint: 'var(--ewo-project-cantina)',
+    live: 'https://cantina.ewolution.cloud', note: menu,
+    versions: [
+      { id: '1',
+        title: { en: 'A photo made of dots', de: 'Ein Foto aus Punkten' },
+        caption: { en: 'The dishes of the day, with allergens and a plate of dots for each.', de: 'Die Gerichte des Tages, mit Allergenen und je einem Teller aus Punkten.' } },
+      { id: '2',
+        title: { en: 'The photo on a plate', de: 'Das Foto auf dem Teller' },
+        caption: { en: 'Later the same day: colour, favourites, and an overview of all the canteens.', de: 'Später am selben Tag: Farbe, Favoriten und eine Übersicht über alle Kantinen.' } },
+      { ...now, caption: { en: 'A new logo, and tabs you can reorder or hide.', de: 'Ein neues Logo und Tabs, die man umsortieren oder ausblenden kann.' } },
+    ],
+  },
+  linea: {
+    name: 'Linea', about: { en: 'Timelines you plan together', de: 'Zeitpläne, gemeinsam geplant' }, tint: 'var(--ewo-project-linea)',
+    live: 'https://linea.ewolution.cloud',
+    versions: [
+      { id: '1',
+        title: { en: 'Lanes like metro lines', de: 'Spuren wie U-Bahn-Linien' },
+        caption: { en: 'Tasks are sections and milestones are stations: this look was there from the first day.', de: 'Aufgaben sind Abschnitte und Meilensteine Stationen: Dieses Aussehen war vom ersten Tag an da.' } },
+      { ...now, caption: { en: 'The look has stayed. Changes you make without a connection are kept and sent later.', de: 'Das Aussehen ist geblieben. Änderungen ohne Verbindung bleiben erhalten und werden später gesendet.' } },
     ],
   },
 };

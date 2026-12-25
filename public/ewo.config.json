@@ -7,6 +7,12 @@
   },
   "notices": [
     {
+      "note": "All the apps stand on one ruler now, and fifteen more go back in time.",
+      "title": { "en": "24 apps on one ruler", "de": "24 Apps auf einem Lineal" },
+      "body": { "de": "Alle Apps stehen jetzt auf einem Lineal, und fünfzehn weitere gehen zurück in der Zeit." },
+      "href": "/apps"
+    },
+    {
       "note": "Five more apps go back in time: Atrium, Stichle, Pitcher, Fundus and Täterle.",
       "title": { "en": "Five more apps", "de": "Fünf weitere Apps" },
       "body": { "de": "Fünf weitere Apps gehen zurück in der Zeit: Atrium, Stichle, Pitcher, Fundus und Täterle." },

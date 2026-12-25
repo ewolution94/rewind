@@ -146,5 +146,169 @@
   "taeterle/now": {
     "date": "2026-12-24",
     "commit": "db7059d"
+  },
+  "wuerfle/1": {
+    "date": "2026-10-19",
+    "commit": "4bf1913"
+  },
+  "wuerfle/2": {
+    "date": "2026-10-19",
+    "commit": "b15aada"
+  },
+  "wuerfle/now": {
+    "date": "2026-12-25",
+    "commit": "601eca2"
+  },
+  "curveextreme/1": {
+    "date": "2026-10-22",
+    "commit": "bfaa4ce"
+  },
+  "curveextreme/2": {
+    "date": "2026-10-23",
+    "commit": "240387d"
+  },
+  "curveextreme/3": {
+    "date": "2026-10-27",
+    "commit": "550c7d3"
+  },
+  "curveextreme/now": {
+    "date": "2026-12-25",
+    "commit": "16eaaf1"
+  },
+  "wichtle/1": {
+    "date": "2026-11-04",
+    "commit": "a02c15b"
+  },
+  "wichtle/2": {
+    "date": "2026-11-24",
+    "commit": "9bd2edd"
+  },
+  "wichtle/now": {
+    "date": "2026-12-25",
+    "commit": "1acd417"
+  },
+  "pulse/1": {
+    "date": "2026-08-05",
+    "commit": "a5c2589"
+  },
+  "pulse/2": {
+    "date": "2026-09-30",
+    "commit": "8b690f9"
+  },
+  "pulse/now": {
+    "date": "2026-12-25",
+    "commit": "c1a3a81"
+  },
+  "aale-spiele/1": {
+    "date": "2026-10-06",
+    "commit": "dfc96da"
+  },
+  "aale-spiele/now": {
+    "date": "2026-12-25",
+    "commit": "618617e"
+  },
+  "kritzle/1": {
+    "date": "2026-10-07",
+    "commit": "ce229cc"
+  },
+  "kritzle/2": {
+    "date": "2026-10-08",
+    "commit": "a57ff6b"
+  },
+  "kritzle/now": {
+    "date": "2026-12-25",
+    "commit": "5064197"
+  },
+  "schaetzle/1": {
+    "date": "2026-10-06",
+    "commit": "939b1bc"
+  },
+  "schaetzle/2": {
+    "date": "2026-10-08",
+    "commit": "ab671f6"
+  },
+  "schaetzle/now": {
+    "date": "2026-12-25",
+    "commit": "2260ade"
+  },
+  "randomiser/1": {
+    "date": "2026-10-21",
+    "commit": "7a04e1b"
+  },
+  "randomiser/2": {
+    "date": "2026-10-21",
+    "commit": "594ea70"
+  },
+  "randomiser/now": {
+    "date": "2026-12-25",
+    "commit": "f4b0a8d"
+  },
+  "cdnms/1": {
+    "date": "2026-10-08",
+    "commit": "89efe2c"
+  },
+  "cdnms/2": {
+    "date": "2026-10-08",
+    "commit": "163fc90"
+  },
+  "cdnms/now": {
+    "date": "2026-12-25",
+    "commit": "0283996"
+  },
+  "stammtisch/1": {
+    "date": "2026-10-13",
+    "commit": "ffa9af3"
+  },
+  "stammtisch/2": {
+    "date": "2026-10-15",
+    "commit": "02a4e9c"
+  },
+  "stammtisch/now": {
+    "date": "2026-12-25",
+    "commit": "c674866"
+  },
+  "skibbo/1": {
+    "date": "2026-10-20",
+    "commit": "72f3974"
+  },
+  "skibbo/now": {
+    "date": "2026-12-25",
+    "commit": "3a8f255"
+  },
+  "yksi/1": {
+    "date": "2026-10-20",
+    "commit": "8c7adba"
+  },
+  "yksi/now": {
+    "date": "2026-12-25",
+    "commit": "a5df117"
+  },
+  "pokeproxy/1": {
+    "date": "2026-10-23",
+    "commit": "a0888b5"
+  },
+  "pokeproxy/now": {
+    "date": "2026-12-25",
+    "commit": "36341bc"
+  },
+  "cantina/1": {
+    "date": "2026-09-30",
+    "commit": "f9578e9"
+  },
+  "cantina/2": {
+    "date": "2026-09-30",
+    "commit": "160823b"
+  },
+  "cantina/now": {
+    "date": "2026-12-25",
+    "commit": "d58676a"
+  },
+  "linea/1": {
+    "date": "2026-11-02",
+    "commit": "fb9d76e"
+  },
+  "linea/now": {
+    "date": "2026-12-25",
+    "commit": "e88681a"
   }
 }

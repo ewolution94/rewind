@@ -102,14 +102,45 @@ async function run(name, browser, size) {
       await still(to);
     }
   });
+  await step('all the apps on one ruler', async () => {
+    await page.keyboard.press('End');
+    await still('/planum/now');
+    await page.locator('a.app').click();
+    await still('/apps');
+    await loaded();
+    await noOverflow();
+    const rows = page.locator('ol a');
+    assert.equal(await rows.count(), Object.keys(apps).length);
+    assert.equal(await rows.first().getAttribute('aria-current'), 'true');
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/planum');
+    // Every dot can be told from its neighbour, and none leaves the screen.
+    const dots = await page.locator('.line').evaluateAll((all) => all.map((l) => [...l.querySelectorAll('u')].map((u) => { const r = u.getBoundingClientRect(); return [r.left, r.right]; })));
+    dots.forEach((d, n) => { d.forEach(([l, r], i) => assert.ok(l >= 0 && r <= SIZES[size].width && (!i || l - d[i - 1][0] >= 11.5), `row ${n}: ${JSON.stringify(d)}`)); });
+    assert.equal(dots.flat().length, Object.values(apps).reduce((n, a) => n + a.versions.length, 0));
+    const cut = await page.locator('ol .name').evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).map((e) => e.textContent));
+    assert.deepEqual(cut, [], 'names cut off');
+    await shot('apps');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await still('/axioma');
+    await page.goBack();
+    await still('/apps');
+    assert.equal(await rows.nth(1).getAttribute('aria-current'), 'true');
+    await page.keyboard.press('Escape');
+    await still('/axioma');
+    await page.goto(`${url}/apps`);
+    assert.equal(await rows.count(), Object.keys(apps).length);
+    await rows.first().click();
+    await still('/planum');
+  });
   await step('the labels on the ruler keep apart and stay on the page', async () => {
     for (const [key, { name: app }] of Object.entries(apps)) {
-      await page.getByRole('radio', { name: app }).click();
+      await page.locator('a.app').click();
+      await still('/apps');
+      await page.locator(`ol a[href="/${key}"]`).click();
       await still(`/${key}`);
+      assert.equal(await page.locator('a.app').innerText(), app);
       await loaded();
-      await page.waitForTimeout(500); // the row of apps scrolls to the chosen one
-      const chip = await page.getByRole('radio', { name: app }).boundingBox();
-      assert.ok(chip.x >= 0 && chip.x + chip.width <= SIZES[size].width, `${app} is out of sight in the row`);
       const boxes = await page.locator('.ruler span').evaluateAll((all) => all.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right]; }));
       boxes.forEach(([l, r], i) => assert.ok(l >= 0 && r <= SIZES[size].width && (!i || l >= boxes[i - 1][1] + 2), `${app}: ${JSON.stringify(boxes)}`));
       const top = [];

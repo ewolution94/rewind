@@ -68,3 +68,26 @@ export function rest(at: number, speed: number, last: number): number {
   const near = Math.round(at);
   return clamp(Math.abs(at - near) < 0.12 ? near : at, 0, last);
 }
+
+/** Places in order, at least `gap` apart: what stands too close moves right, and back from the end at 1. */
+export function apart(at: number[], gap: number): number[] {
+  const out = [...at];
+  for (let i = 1; i < out.length; i++) out[i] = Math.max(out[i], out[i - 1] + gap);
+  for (let i = out.length - 1, most = 1; i >= 0; i--, most = out[i + 1] - gap) out[i] = Math.min(out[i], most);
+  return out;
+}
+
+/** One ruler for many apps, true to the calendar: where a day stands (0 to 1), and the first of every month. */
+export function calendar(dates: string[]): { place: (iso: string) => number; months: { x: number; date: string }[] } {
+  const all = dates.map(utc);
+  const from = new Date(Math.min(...all)), to = Math.max(...all);
+  const start = Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), 1);
+  const place = (iso: string) => (utc(iso) - start) / (to - start || 1);
+  const months: { x: number; date: string }[] = [];
+  for (let m = from.getUTCMonth(); ; m++) {
+    const t = Date.UTC(from.getUTCFullYear(), m, 1);
+    if (t > to) return { place, months };
+    const date = new Date(t).toISOString().slice(0, 10);
+    months.push({ x: place(date), date });
+  }
+}

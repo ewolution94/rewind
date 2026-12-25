@@ -15,5 +15,9 @@ export function picture(app: string, version: string, screen: Screen) {
   const set = sets.get(`${app}-${version}-${screen}`)!;
   return { src: set[0].url, srcset: set.map((f) => `${f.url} ${f.width}w`).join(', ') };
 }
+/** The app's own icon, as on its home screen. A file, not a data: address, which the page's policy refuses. */
+const icons = import.meta.glob<string>('../icons/*.svg', { eager: true, query: '?url&no-inline', import: 'default' });
+export const icon = (app: string): string => icons[`../icons/${app}.svg`];
+
 export const dateOf = (app: string, version: string): string =>
   (dates as Record<string, { date: string }>)[`${app}/${version}`].date;

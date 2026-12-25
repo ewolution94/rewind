@@ -4,6 +4,8 @@
 //   npm run capture -- planum             one app; planum/3 one version
 //   npm run capture -- landing/now -f     again, although there is a picture
 //   npm run capture -- --rebuild          throw the old builds away first
+//   npm run capture -- pulse --build      only build, no pictures
+// JOBS=1 does one version at a time (default 4), when something else needs the Mac.
 // Builds go to $REWIND_WORK (default: the system's temp folder); no project folder is written to.
 import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
@@ -23,7 +25,7 @@ const WORK = path.resolve(process.env.REWIND_WORK || path.join(os.tmpdir(), 'rew
 const OUT = path.join(ROOT, 'src/pictures');
 const INDEX = path.join(ROOT, 'shared/pictures.json');
 const args = process.argv.slice(2);
-const force = args.includes('-f') || args.includes('--force'), rebuild = args.includes('--rebuild');
+const force = args.includes('-f') || args.includes('--force'), rebuild = args.includes('--rebuild'), only = args.includes('--build');
 const want = args.filter(a => !a.startsWith('-'));
 const SIZES = { d: { width: 1440, height: 900 }, p: { width: 390, height: 844 } };
 // Each picture's widths in pixels, the largest at double resolution.
@@ -60,7 +62,7 @@ async function sh(cwd, log, ...cmd) {
 async function build(app, r) {
   const sha = git(r.repo, 'rev-parse', r.commit).toString().trim();
   const dir = path.join(WORK, `${app.key}-${r.id}`), done = path.join(dir, '.built'), log = `${dir}.log`;
-  const stamp = JSON.stringify([sha, r]);
+  const stamp = JSON.stringify([sha, r.into, r.remove, r.borrow, r.build]);
   if (rebuild || !fs.existsSync(done) || fs.readFileSync(done, 'utf8') !== stamp) {
     fs.rmSync(dir, { recursive: true, force: true });
     fs.rmSync(log, { force: true });
@@ -101,10 +103,11 @@ async function serve(dir, r) {
     return { url, stop: () => { s.closeAllConnections(); s.close(); } };
   }
   const run = r.serve === 'worker' ? [path.join(HERE, 'worker.mjs'), dir] : r.args;
+  const ready = await r.prepare?.(dir); // data of our own, before the server looks for it
   const fd = fs.openSync(`${dir}.log`, 'a');
-  const child = spawn(process.execPath, ['-r', path.join(HERE, 'bind.cjs'), ...run], { cwd: path.join(dir, r.cwd ?? '.'), env: { ...ENV, ...r.env, TM_PORT: port, PORT: port }, stdio: ['ignore', fd, fd] });
+  const child = spawn(process.execPath, ['-r', path.join(HERE, 'bind.cjs'), ...run], { cwd: path.join(dir, r.cwd ?? '.'), env: { ...ENV, ...r.env, ...ready?.env, TM_PORT: port, PORT: port }, stdio: ['ignore', fd, fd] });
   fs.closeSync(fd);
-  const stop = () => child.kill('SIGKILL');
+  const stop = () => { child.kill('SIGKILL'); ready?.stop(); };
   let dead = false;
   child.on('error', () => { dead = true; }).on('exit', () => { dead = true; });
   for (let i = 0; i < 75; i++) {
@@ -170,7 +173,7 @@ const jobs = [];
 for (const [key, app] of Object.entries(apps)) for (const v of app.versions) {
   if (want.length && !want.includes(key) && !want.includes(`${key}/${v.id}`)) continue;
   const have = index[`${key}/${v.id}`] && Object.entries(WIDTHS).every(([s, all]) => all.every(w => fs.existsSync(path.join(OUT, `${key}-${v.id}-${s}-${w}.webp`))));
-  if (force || rebuild || !have) jobs.push([app, v]);
+  if (force || rebuild || only || !have) jobs.push([app, v]);
 }
 if (!jobs.length) { console.log('Every version has its pictures. -f takes them again.'); process.exit(); }
 
@@ -188,6 +191,7 @@ async function job([app, v]) {
     let date = new Date().toISOString().slice(0, 10), commit;
     if (v.commit) {
       const b = await build(app, v);
+      if (only) return console.log(`✓ ${name} built in ${b.dir}`);
       commit = b.sha.slice(0, 7);
       if (v.id !== 'now') date = git(v.repo, 'show', '-s', '--format=%cs', b.sha).toString().trim();
       site = await serve(b.dir, v);
@@ -201,6 +205,6 @@ async function job([app, v]) {
   } catch (e) { failed++; console.log(`✗ ${name}: ${e.message.split('\n')[0]}`); }
   finally { if (site) { site.stop(); stops.delete(site.stop); } }
 }
-await Promise.all([1, 2, 3, 4].map(async () => { while (jobs.length) await job(jobs.shift()); }));
+await Promise.all(Array.from({ length: Number(process.env.JOBS) || 4 }, async () => { while (jobs.length) await job(jobs.shift()); }));
 await browser.close();
 process.exit(failed ? 1 : 0);
