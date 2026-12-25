@@ -3,18 +3,28 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
+import net from 'node:net';
 // The production server on the built page: its headers, and that it answers for nothing it shouldn't.
 // Needs `npm run build` first (CI builds before it tests); skipped without one.
 const root = new URL('..', import.meta.url).pathname;
 const built = existsSync(`${root}dist/index.html`);
-const port = 8390 + Math.floor(Math.random() * 100);
+/** A port nobody has, from the system: a random one could be taken, by a server that isn't ours. */
+const port = await new Promise((resolve, reject) => {
+  const probe = net.createServer().once('error', reject).listen(0, '127.0.0.1', () => {
+    const { port } = probe.address();
+    probe.close(() => resolve(port));
+  });
+});
 const url = `http://127.0.0.1:${port}`;
 let child;
 
 before(async () => {
   if (!built) return;
-  child = spawn(process.execPath, ['server/server.mjs', '--port', String(port)], { cwd: root, env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' }, stdio: 'ignore' });
+  child = spawn(process.execPath, ['server/server.mjs', '--port', String(port)], { cwd: root, env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' }, stdio: ['ignore', 'ignore', 'inherit'] });
+  let gone;
+  child.once('exit', (code, signal) => (gone = `the server stopped (${code ?? signal})`));
   for (let i = 0; i < 100; i++) {
+    if (gone) throw new Error(gone);
     if (await fetch(`${url}/healthz`).then((r) => r.ok, () => false)) return;
     await new Promise((r) => setTimeout(r, 50));
   }
