@@ -101,6 +101,8 @@
   .axis div { position: relative; grid-column: 3; height: 1.4em; font-size: var(--ewo-text-sm); }
   .axis span { position: absolute; color: var(--ewo-fg-3); line-height: 1.4; translate: 5px 0; }
   ol { margin: 0; padding: 0; list-style: none; }
+  /* What takes the focus scrolls clear of the sticky axis (tabbing backwards put it underneath). */
+  ol a { scroll-margin-top: 3rem; }
   a { align-items: center; height: max(30px, min(38px, (100dvh - 9rem) / 24)); border-radius: 8px; color: inherit; text-decoration: none; }
   a img { display: block; border-radius: 6px; }
   a .name { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
